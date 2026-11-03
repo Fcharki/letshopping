@@ -43,7 +43,7 @@ const EditBanner = () => {
       setEndDate(selectedBanner.endDate ? selectedBanner.endDate.split('T')[0] : '');
     } else if (error) {
       toast.error('Banner not found.');
-      navigate('/banners');
+      navigate('/admin/banners');
     }
   }, [selectedBanner, error, navigate]);
 
@@ -100,7 +100,7 @@ const EditBanner = () => {
       .unwrap()
       .then(() => {
         toast.success('Banner updated successfully!');
-        navigate('/admin/dashboard'); // Redirect after successful update
+        navigate('/admin/banners'); // Redirect after successful update
       })
       .catch(() => {
         toast.error('Failed to update banner.');

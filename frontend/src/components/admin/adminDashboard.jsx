@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { setUserFromToken } from '../../redux/userSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import LogoutButton from '../auth/logOutUser';
@@ -10,13 +10,24 @@ import Orders from './adminScreens/manageOrders';
 import AdminReviews from './adminScreens/manageReviews';
 import ManageBanners from './adminScreens/manageBanners';
 
+const ADMIN_SECTIONS = ['users', 'products', 'orders', 'banners', 'categories', 'reviews'];
+
 const AdminDashboard = () => {
-  const [activeSection, setActiveSection] = useState('users');
+  const { section } = useParams();
+  const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  const activeSection = ADMIN_SECTIONS.includes(section) ? section : 'users';
 
   const isAuthenticated = useSelector((state) => state.user.isAuthenticated);
   const user = useSelector((state) => state.user.user);
   const [loading, setLoading] = useState(true); // Add loading state
+
+  useEffect(() => {
+    if (section && !ADMIN_SECTIONS.includes(section)) {
+      navigate('/admin/users', { replace: true });
+    }
+  }, [section, navigate]);
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -65,17 +76,17 @@ const AdminDashboard = () => {
       <div className="w-full md:w-1/4 bg-blue-900 text-white p-6">
         <h2 className="text-2xl font-bold mb-8">Admin Dashboard</h2>
         <div className="space-y-4">
-          <button onClick={() => setActiveSection('users')} className={`w-full text-left px-4 py-2 text-white hover:bg-blue-700 ${activeSection === 'users' ? 'bg-blue-700' : 'bg-blue-900'}`}>Manage Customers</button>
+          <button onClick={() => navigate('/admin/users')} className={`w-full text-left px-4 py-2 text-white hover:bg-blue-700 ${activeSection === 'users' ? 'bg-blue-700' : 'bg-blue-900'}`}>Manage Customers</button>
           <hr className="border-t border-gray-400" />
-          <button onClick={() => setActiveSection('products')} className={`w-full text-left px-4 py-2 text-white hover:bg-blue-700 ${activeSection === 'products' ? 'bg-blue-700' : 'bg-blue-900'}`}>Manage Products</button>
+          <button onClick={() => navigate('/admin/products')} className={`w-full text-left px-4 py-2 text-white hover:bg-blue-700 ${activeSection === 'products' ? 'bg-blue-700' : 'bg-blue-900'}`}>Manage Products</button>
           <hr className="border-t border-gray-400" />
-          <button onClick={() => setActiveSection('orders')} className={`w-full text-left px-4 py-2 text-white hover:bg-blue-700 ${activeSection === 'orders' ? 'bg-blue-700' : 'bg-blue-900'}`}>Manage Orders</button>
+          <button onClick={() => navigate('/admin/orders')} className={`w-full text-left px-4 py-2 text-white hover:bg-blue-700 ${activeSection === 'orders' ? 'bg-blue-700' : 'bg-blue-900'}`}>Manage Orders</button>
           <hr className="border-t border-gray-400" />
-          <button onClick={() => setActiveSection('banners')} className={`w-full text-left px-4 py-2 text-white hover:bg-blue-700 ${activeSection === 'banners' ? 'bg-blue-700' : 'bg-blue-900'}`}>Manage Banners</button>
+          <button onClick={() => navigate('/admin/banners')} className={`w-full text-left px-4 py-2 text-white hover:bg-blue-700 ${activeSection === 'banners' ? 'bg-blue-700' : 'bg-blue-900'}`}>Manage Banners</button>
           <hr className="border-t border-gray-400" />
-          <button onClick={() => setActiveSection('categories')} className={`w-full text-left px-4 py-2 text-white hover:bg-blue-700 ${activeSection === 'categories' ? 'bg-blue-700' : 'bg-blue-900'}`}>Manage Categories</button>
+          <button onClick={() => navigate('/admin/categories')} className={`w-full text-left px-4 py-2 text-white hover:bg-blue-700 ${activeSection === 'categories' ? 'bg-blue-700' : 'bg-blue-900'}`}>Manage Categories</button>
           <hr className="border-t border-gray-400" />
-          <button onClick={() => setActiveSection('reviews')} className={`w-full text-left px-4 py-2 text-white hover:bg-blue-700 ${activeSection === 'reviews' ? 'bg-blue-700' : 'bg-blue-900'}`}>Manage Reviews</button>
+          <button onClick={() => navigate('/admin/reviews')} className={`w-full text-left px-4 py-2 text-white hover:bg-blue-700 ${activeSection === 'reviews' ? 'bg-blue-700' : 'bg-blue-900'}`}>Manage Reviews</button>
           <hr className="border-gray-400" />
         </div>
 

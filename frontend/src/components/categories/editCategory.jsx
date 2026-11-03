@@ -89,7 +89,7 @@ const EditCategory = () => {
 
       // Redirect to dashboard page
       setTimeout(() => {
-        navigate('/admin/dashboard');
+        navigate('/admin/categories');
       }, 6000);
 
     } catch (error) {

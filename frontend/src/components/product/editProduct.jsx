@@ -117,7 +117,7 @@ const EditProduct = () => {
 
       // Redirect to dashboard page
       setTimeout(() => {
-        navigate('/admin/dashboard');
+        navigate('/admin/products');
       }, 6000);
 
     } catch (error) {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Register from '../components/auth/registerUser';
 import Login from '../components/auth/loginInUser';
 import Homepage from '../Home/homePage';
@@ -40,7 +40,9 @@ const Router = () => {
       <ToastContainer /> 
     <Routes>
       <Route path="/" element={<Homepage />} />
-      <Route path="/admin/dashboard" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+      <Route path="/admin" element={<Navigate to="/admin/users" replace />} />
+      <Route path="/admin/dashboard" element={<Navigate to="/admin/users" replace />} />
+      <Route path="/admin/:section" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
       <Route path="/nav" element={<Navbar />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />

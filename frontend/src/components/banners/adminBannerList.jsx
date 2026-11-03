@@ -36,7 +36,7 @@ const BannerList = () => {
   const confirmDelete = async () => {
     try {
       await dispatch(deleteBanner(bannerToDelete)).unwrap();
-      navigate('/admin/dashboard');
+      navigate('/admin/banners');
       toast.success('Banner deleted successfully!');
     } catch (err) {
       toast.error(err.message || 'Failed to delete banner.');
