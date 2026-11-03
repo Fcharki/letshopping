@@ -15,7 +15,7 @@ const ProductCard = ({ product }) => {
   return (
     <Link
       to={`/products/${product._id}`}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-brand-teal/40 hover:shadow-xl hover:shadow-brand-teal/10"
     >
       {isActiveDeal && (
         <span className="absolute left-3 top-3 z-10 rounded-full bg-red-500 px-2.5 py-1 text-xs font-bold text-white shadow-sm">
@@ -52,7 +52,7 @@ const ProductCard = ({ product }) => {
               <span className="text-lg font-bold text-slate-900">${product.price}</span>
             )}
           </div>
-          <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-600 transition group-hover:bg-indigo-600 group-hover:text-white">
+          <span className="inline-flex items-center rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-semibold text-brand-teal transition group-hover:bg-brand-coral group-hover:text-white">
             View
           </span>
         </div>

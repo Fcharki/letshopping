@@ -38,9 +38,9 @@ const Categories = ({ showHeading = true }) => {
                             key={category._id}
                             type="button"
                             onClick={() => handleCategoryClick(category.name)}
-                            className="group flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-4 text-center transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+                            className="group flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-4 text-center transition hover:-translate-y-1 hover:border-brand-teal/40 hover:shadow-lg hover:shadow-brand-teal/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
                         >
-                            <div className="relative h-20 w-20 overflow-hidden rounded-full ring-4 ring-slate-100 transition group-hover:ring-indigo-100 sm:h-24 sm:w-24">
+                            <div className="relative h-20 w-20 overflow-hidden rounded-full ring-4 ring-slate-100 transition group-hover:ring-brand-teal/20 sm:h-24 sm:w-24">
                                 <img
                                     src={category.imageURL}
                                     alt={category.name}
@@ -48,7 +48,7 @@ const Categories = ({ showHeading = true }) => {
                                     className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                                 />
                             </div>
-                            <span className="mt-3 line-clamp-2 text-sm font-semibold text-slate-700 transition group-hover:text-indigo-600">
+                            <span className="mt-3 line-clamp-2 text-sm font-semibold text-slate-700 transition group-hover:text-brand-teal">
                                 {category.name}
                             </span>
                         </button>

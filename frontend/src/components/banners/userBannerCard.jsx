@@ -12,7 +12,7 @@ const BannerCard = ({ banner }) => {
   return (
     <Wrapper
       {...wrapperProps}
-      className="group relative flex h-56 w-full overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-100 sm:h-64"
+      className="group relative flex h-56 w-full overflow-hidden rounded-2xl bg-gradient-to-br from-brand-teal to-brand-ink shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-teal/20 sm:h-64"
     >
       {banner.imageUrl ? (
         <>
@@ -33,7 +33,7 @@ const BannerCard = ({ banner }) => {
           {banner.title}
         </p>
         {banner.description && (
-          <p className="mt-1 line-clamp-2 text-sm text-indigo-50/90">
+          <p className="mt-1 line-clamp-2 text-sm text-white/80">
             {banner.description}
           </p>
         )}

@@ -3,9 +3,11 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   BadgeCheck,
+  Percent,
   RefreshCcw,
   ShieldCheck,
   ShoppingBag,
+  Sparkles,
   Truck,
 } from "lucide-react";
 import Navbar from "../components/layout/navbar";
@@ -43,7 +45,7 @@ const BENEFITS = [
 const SectionHeading = ({ eyebrow, title, description }) => (
   <div className="mb-8">
     {eyebrow && (
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-coral">
         {eyebrow}
       </p>
     )}
@@ -92,69 +94,94 @@ const HomePage = () => {
       <Navbar />
       <main className="min-h-screen bg-slate-50">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-indigo-700 via-indigo-600 to-violet-600">
-          <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-fuchsia-400/20 blur-3xl" />
+        <section className="relative overflow-hidden border-b border-brand-ink/10 bg-brand-paper">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.05]"
+            style={{
+              backgroundImage: "radial-gradient(#16151a 1px, transparent 0)",
+              backgroundSize: "22px 22px",
+            }}
+          />
 
-          <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-24">
+          <div className="relative mx-auto grid max-w-7xl gap-14 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:pb-24 lg:pt-20">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-white">
-                <span className="h-2 w-2 rounded-full bg-emerald-300" />
-                New season deals are live
-              </span>
+              <div className="flex items-center gap-3">
+                <div className="flex -space-x-1.5">
+                  <span className="h-3 w-3 rounded-full bg-brand-coral ring-2 ring-brand-paper" />
+                  <span className="h-3 w-3 rounded-full bg-brand-teal ring-2 ring-brand-paper" />
+                  <span className="h-3 w-3 rounded-full bg-brand-sun ring-2 ring-brand-paper" />
+                </div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand-ink/60">
+                  The Let&apos;Shopping edit
+                </p>
+              </div>
 
-              <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Everything you love,
-                <span className="block text-indigo-100">at prices you&apos;ll adore.</span>
+              <h1 className="mt-6 font-black leading-[0.92] tracking-tight text-brand-ink text-5xl sm:text-6xl lg:text-7xl">
+                Good finds,
+                <br />
+                <span className="relative inline-block">
+                  <span className="relative z-10 italic">fair</span>
+                  <span className="absolute inset-x-0 bottom-1.5 z-0 h-3 -rotate-1 bg-brand-coral/70 sm:h-4" />
+                </span>{" "}
+                prices.
               </h1>
 
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-indigo-100 sm:text-lg">
-                Discover curated fashion, tech, and home essentials — all in one
-                place. Fresh deals, honest prices, and delivery you can count on.
+              <p className="mt-6 max-w-md text-base leading-relaxed text-brand-ink/70 sm:text-lg">
+                A tight edit of fashion, tech, and home essentials — chosen for
+                quality, priced for real life.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#deals"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-indigo-700 shadow-lg shadow-indigo-900/20 transition hover:-translate-y-0.5 hover:bg-indigo-50"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand-ink px-6 py-3 text-sm font-semibold text-brand-paper transition hover:-translate-y-0.5 hover:bg-brand-coral hover:text-white"
                 >
                   Shop today&apos;s deals
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
                   href="#categories"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-full border border-brand-ink/20 px-6 py-3 text-sm font-semibold text-brand-ink transition hover:border-brand-ink hover:bg-brand-ink/5"
                 >
                   Browse categories
                 </a>
               </div>
+
+              <div className="mt-10 flex items-center gap-5 text-xs font-medium text-brand-ink/60">
+                <span className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-teal" />
+                  Curated weekly
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-sun" />
+                  Free returns
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-coral" />
+                  Real prices
+                </span>
+              </div>
             </div>
 
-            <div className="hidden justify-self-end lg:block">
-              <div className="w-full max-w-sm rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-indigo-600 shadow">
-                    <ShoppingBag className="h-6 w-6" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-white">Today&apos;s picks</p>
-                    <p className="text-xs text-indigo-100">Handpicked for you</p>
-                  </div>
-                </div>
+            <div className="relative mx-auto hidden min-h-[420px] w-full max-w-md lg:block">
+              <div className="absolute right-0 top-0 h-60 w-56 rotate-3 rounded-3xl bg-brand-teal p-6 text-white shadow-xl shadow-brand-teal/20 transition hover:rotate-1">
+                <Sparkles className="h-7 w-7" />
+                <p className="mt-16 text-2xl font-bold leading-tight">New in this week</p>
+                <p className="mt-2 text-sm text-white/70">Fresh drops, every Friday.</p>
+              </div>
 
-                <div className="mt-6 space-y-3">
-                  {["Fashion & accessories", "Electronics & audio", "Home & kitchen"].map(
-                    (item) => (
-                      <div
-                        key={item}
-                        className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-3 text-sm text-white"
-                      >
-                        <span>{item}</span>
-                        <ArrowRight className="h-4 w-4 text-indigo-100" />
-                      </div>
-                    )
-                  )}
-                </div>
+              <div className="absolute left-0 top-24 h-52 w-48 -rotate-6 rounded-3xl bg-brand-coral p-6 text-white shadow-xl shadow-brand-coral/25 transition hover:-rotate-3">
+                <Percent className="h-7 w-7" />
+                <p className="mt-10 text-5xl font-black leading-none">30%</p>
+                <p className="mt-2 text-sm text-white/80">off seasonal picks</p>
+              </div>
+
+              <div className="absolute bottom-0 right-6 h-40 w-60 rotate-2 rounded-3xl bg-brand-sun p-6 text-brand-ink shadow-xl shadow-brand-sun/30 transition hover:rotate-0">
+                <ShoppingBag className="h-7 w-7" />
+                <p className="mt-8 text-lg font-bold leading-tight">
+                  Curated essentials for every room
+                </p>
               </div>
             </div>
           </div>
@@ -165,7 +192,7 @@ const HomePage = () => {
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-6 px-4 py-8 sm:px-6 md:grid-cols-4 lg:px-8">
             {BENEFITS.map(({ icon: Icon, title, description }) => (
               <div key={title} className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-teal/10 text-brand-teal">
                   <Icon className="h-5 w-5" />
                 </span>
                 <div>
@@ -210,7 +237,7 @@ const HomePage = () => {
               />
               <Link
                 to="/products"
-                className="mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 transition hover:text-indigo-700"
+                className="mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-teal transition hover:text-brand-coral"
               >
                 View all products
                 <ArrowRight className="h-4 w-4" />
@@ -248,10 +275,10 @@ const HomePage = () => {
                   pageRangeDisplayed={3}
                   onPageChange={handlePageClick}
                   containerClassName="flex flex-wrap items-center justify-center gap-2"
-                  activeClassName="!border-indigo-600 !bg-indigo-600 !text-white"
-                  pageClassName="inline-flex h-10 min-w-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600"
-                  previousClassName="inline-flex h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600"
-                  nextClassName="inline-flex h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600"
+                  activeClassName="!border-brand-ink !bg-brand-ink !text-brand-paper"
+                  pageClassName="inline-flex h-10 min-w-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition hover:border-brand-coral hover:text-brand-coral"
+                  previousClassName="inline-flex h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition hover:border-brand-coral hover:text-brand-coral"
+                  nextClassName="inline-flex h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition hover:border-brand-coral hover:text-brand-coral"
                   disabledClassName="cursor-not-allowed opacity-50"
                 />
               </div>
