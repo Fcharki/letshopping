@@ -129,7 +129,8 @@ In development/test the backend connects to `LOCAL_MONGODB_URL` first and falls 
 | `BASE_URL` | No | Backend base URL (fallback for email links) |
 | `FRONTEND_URL` | Yes | Frontend URL used in verification and reset links |
 | `ALLOWED_ORIGINS` | Yes in production | Comma-separated list of allowed browser origins |
-| `ADMIN_EMAIL` / `ADMIN_PWD` / `ADMIN_NAME` / `ADMIN_ADDRESS` / `ADMIN_PHONE` | No | Credentials for the optional admin seeding helper |
+| `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_PWD` | No | Admin account auto-created on startup if it does not exist |
+| `SEED_CATEGORIES` | No | Comma-separated category names seeded when the categories collection is empty (defaults to a built-in starter set) |
 | `EMAIL_USER` | Yes | Gmail address used as the sender |
 | `EMAIL_PASS` | Yes | Gmail App Password |
 | `CONTACT_EMAIL` | No | Recipient for contact form messages (defaults to `EMAIL_USER`) |
@@ -175,8 +176,14 @@ Set these environment variables in the Render dashboard (the blueprint marks the
 | `CONTACT_EMAIL` | contact recipient |
 | `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Cloudinary credentials |
 | `STRIPE_SECRET_KEY` | `sk_live_...` for real payments |
+| `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_PWD` | admin account created automatically on startup |
+| `SEED_CATEGORIES` | optional comma-separated category names (only used when none exist) |
 
 Do not set `PORT`; Render injects it. Node is pinned to 22 via `engines` and `render.yaml`.
+
+The admin account is seeded on every backend start. If `ADMIN_EMAIL` already exists as an admin, nothing happens; if it exists as a customer, seeding is skipped with a warning (change the email to create the admin).
+
+Product categories are seeded once, only when the categories collection is empty. Set `SEED_CATEGORIES` to override the built-in starter set; seeded images use placeholder URLs that you can replace from the admin dashboard.
 
 ### 3. Frontend on Netlify
 

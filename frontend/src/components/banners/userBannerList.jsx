@@ -15,7 +15,12 @@ const BannerList = () => {
   if (loading) return <Spinner/>
   if (error) return <p className="text-red-500">{error}</p>;
 
- 
+  if (!banners || banners.length === 0) {
+    return (
+      <p className="text-gray-500 px-5 mb-10">No deals available yet.</p>
+    );
+  }
+
   return (
     <div>
     <div className="grid mb-10 grid-cols-1  md:grid-cols-1 lg:grid-cols-3 mt-5 gap-4 px-5">

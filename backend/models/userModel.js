@@ -17,12 +17,17 @@ const userSchema = new mongoose.Schema({
   },
   address: {
     type: String,
-    required: true,
+    required: function () {
+      return this.role !== 'admin';
+    },
   },
   phone: {
     type: String,
-    required: true,
+    required: function () {
+      return this.role !== 'admin';
+    },
     unique: true,
+    sparse: true,
   },
   role: {
     type: String,

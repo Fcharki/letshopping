@@ -49,14 +49,10 @@ services:
       - key: STRIPE_SECRET_KEY
         sync: false
 
-      # Optional admin seed credentials
+      # Admin account (auto-created on startup if it does not exist)
+      - key: ADMIN_NAME
+        sync: false
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PWD
-        sync: false
-      - key: ADMIN_NAME
-        sync: false
-      - key: ADMIN_ADDRESS
-        sync: false
-      - key: ADMIN_PHONE
         sync: false

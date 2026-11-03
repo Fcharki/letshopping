@@ -53,7 +53,7 @@ const HomePage = () => {
                 <ProductCard key={product._id} product={product} />
               ))
             ) : (
-              <div>No products available.</div>
+              <div>No deals available yet.</div>
             )}
           </div>
 
