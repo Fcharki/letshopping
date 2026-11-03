@@ -71,6 +71,8 @@ export async function createUser({
   role = "customer",
   isVerified = true,
   active = true,
+  isDemo = false,
+  demoExpiresAt,
   phone = nextPhone(),
 } = {}) {
   const { default: User } = await import("../models/userModel.js");
@@ -83,6 +85,8 @@ export async function createUser({
     role,
     isVerified,
     active,
+    isDemo,
+    demoExpiresAt,
   });
 }
 

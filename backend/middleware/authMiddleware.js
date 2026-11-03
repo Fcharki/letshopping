@@ -14,6 +14,13 @@ const protect = async (req, res, next) => {
         return res.status(401).json({ message: 'Not authorized, user not found' });
       }
 
+      const readOnlyMethod = ['GET', 'HEAD', 'OPTIONS'].includes(req.method);
+      if (req.user.isDemo && req.user.role === 'admin' && !readOnlyMethod) {
+        return res.status(403).json({
+          message: 'The demo admin is read-only and cannot modify data.',
+        });
+      }
+
       next();
     } catch (error) {
       console.error('Token verification failed:', error.message);

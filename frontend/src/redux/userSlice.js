@@ -67,6 +67,7 @@ const userSlice = createSlice({
               id: decodedToken.id,
               role: decodedToken.role,
               name: decodedToken.name,
+              isDemo: decodedToken.isDemo === true,
             };
             state.token = token;
             state.isAuthenticated = true;

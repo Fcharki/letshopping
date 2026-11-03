@@ -188,3 +188,37 @@ test("password reset request is generic and does not reveal unknown emails", asy
   assert.equal(response.status, 200);
   assert.match(response.body.message, /if an account/i);
 });
+
+test("demo admin can read but cannot modify data", async () => {
+  const email = `demoadmin${Date.now()}@example.com`;
+  await createUser({ email, role: "admin", isDemo: true });
+
+  const loginResponse = await api(baseUrl, "/api/users/login", {
+    method: "POST",
+    body: { email, password: "Passw0rd!" },
+  });
+
+  assert.equal(loginResponse.status, 200);
+  assert.equal(loginResponse.body.user.isDemo, true);
+
+  const token = loginResponse.body.token;
+
+  const readResponse = await api(baseUrl, "/api/users/admin/customers", { token });
+  assert.equal(readResponse.status, 200);
+
+  const writeResponse = await api(baseUrl, "/api/products", {
+    method: "POST",
+    token,
+    body: {
+      name: `Demo Admin Product ${Date.now()}`,
+      description: "Should not be created",
+      price: 10,
+      stockQuantity: 1,
+      categoryName: "Test Category",
+      imageURL: "https://example.com/image.jpg",
+    },
+  });
+
+  assert.equal(writeResponse.status, 403);
+  assert.match(writeResponse.body.message, /read-only/i);
+});

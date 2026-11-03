@@ -15,6 +15,7 @@ const AdminDashboard = () => {
   const dispatch = useDispatch();
 
   const isAuthenticated = useSelector((state) => state.user.isAuthenticated);
+  const user = useSelector((state) => state.user.user);
   const [loading, setLoading] = useState(true); // Add loading state
 
   useEffect(() => {
@@ -93,6 +94,11 @@ const AdminDashboard = () => {
       </div>
 
       <div className="flex-1 bg-white p-4 md:p-8 overflow-y-auto"> 
+        {user?.isDemo && (
+          <div className="mb-6 rounded-lg border border-yellow-300 bg-yellow-50 p-4 text-sm text-yellow-800">
+            You are signed in as the read-only demo admin. Create, edit, and delete actions are disabled.
+          </div>
+        )}
         <h3 className="text-3xl font-bold text-black mb-6">
           {activeSection.charAt(0).toUpperCase() + activeSection.slice(1)}
         </h3>

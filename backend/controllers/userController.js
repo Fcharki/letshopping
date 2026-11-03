@@ -24,8 +24,8 @@ const sanitizeUser = (user) => {
   return plain;
 };
 
-const generateToken = (id, role, name, expiresIn = "15d") => {
-  return jwt.sign({ id, role, name }, process.env.JWT_SECRET, {
+const generateToken = (id, role, name, expiresIn = "15d", isDemo = false) => {
+  return jwt.sign({ id, role, name, isDemo }, process.env.JWT_SECRET, {
     expiresIn,
   });
 };
@@ -122,7 +122,8 @@ export const loginUser = asyncHandler(async (req, res) => {
       user._id,
       user.role,
       user.name,
-      isDemo ? `${getDemoTtlMinutes()}m` : "15d"
+      isDemo ? `${getDemoTtlMinutes()}m` : "15d",
+      isDemo
     ),
     redirectTo,
     ...(isDemo ? { demoExpiresAt: user.demoExpiresAt } : {}),
