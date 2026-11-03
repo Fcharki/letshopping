@@ -5,6 +5,7 @@ import { ensureUserIndexes } from "./config/ensureIndexes.js";
 import { seedAdmin } from "./config/seedAdmin.js";
 import { seedCategories } from "./config/seedCategories.js";
 import { seedProducts } from "./config/seedProducts.js";
+import { seedBanners } from "./config/seedBanners.js";
 import {
   cleanupExpiredDemoData,
   startDemoCleanup,
@@ -19,6 +20,7 @@ const startServer = async () => {
     await seedAdmin();
     await seedCategories();
     await seedProducts();
+    await seedBanners();
     await cleanupExpiredDemoData();
 
     const server = app.listen(port, () => {

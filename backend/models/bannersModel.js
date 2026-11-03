@@ -13,7 +13,7 @@ const bannerSchema = new mongoose.Schema({
   },
   imageUrl: {
     type: String,
-    required: true,
+    default: '',
   },
   link: {
     type: String,

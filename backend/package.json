@@ -8,7 +8,8 @@
     "dev": "node --watch server.js",
     "build": "echo 'no build step needed'",
     "test": "node --test --test-concurrency=1 tests/auth.test.js tests/orders.test.js tests/api.test.js",
-    "test:watch": "node --test --watch --test-concurrency=1 tests/"
+    "test:watch": "node --test --watch --test-concurrency=1 tests/",
+    "seed:banners": "node scripts/seedBanners.js"
   },
   "type": "module",
   "engines": {
