@@ -1,6 +1,7 @@
 import "dotenv/config";
 import app from "./app.js";
 import { connectDB } from "./config/db.js";
+import { ensureUserIndexes } from "./config/ensureIndexes.js";
 import { seedAdmin } from "./config/seedAdmin.js";
 import { seedCategories } from "./config/seedCategories.js";
 import { seedProducts } from "./config/seedProducts.js";
@@ -14,6 +15,7 @@ const port = process.env.PORT || 5000;
 const startServer = async () => {
   try {
     await connectDB();
+    await ensureUserIndexes();
     await seedAdmin();
     await seedCategories();
     await seedProducts();

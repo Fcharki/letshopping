@@ -26,8 +26,6 @@ const userSchema = new mongoose.Schema({
     required: function () {
       return this.role !== 'admin';
     },
-    unique: true,
-    sparse: true,
   },
   role: {
     type: String,
@@ -46,6 +44,11 @@ const userSchema = new mongoose.Schema({
   passwordResetToken: { type: String },  // the hashed reset token
   passwordResetExpires: { type: Date },  // the expiration date/time
 });
+
+userSchema.index(
+  { phone: 1 },
+  { unique: true, partialFilterExpression: { phone: { $type: 'string' } } }
+);
 
 // Hash password before saving
 userSchema.pre('save', async function (next) {
