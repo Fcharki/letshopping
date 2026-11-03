@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast, ToastContainer } from 'react-toastify';
 import ConfirmationModal from './confirmationModal'; 
+import useReadOnlyAdmin from '../useReadOnlyAdmin';
 
 const apiUrl = import.meta.env.VITE_APP_API_URL
 const AdminReviews = () => {
+  const isReadOnly = useReadOnlyAdmin();
   const [reviews, setReviews] = useState([]);
   const [productIds, setProductIds] = useState({});
   const [loading, setLoading] = useState(false);
@@ -112,13 +114,15 @@ const AdminReviews = () => {
                   <td className="py-2 px-4 border">{review.comment}</td>
                   <td className="py-2 px-4 border">{new Date(review.reviewDate).toLocaleDateString()}</td>
                   <td className="py-2 px-4 border">
-                    {/* Open modal before deleting */}
-                    <button 
-                      onClick={() => handleOpenModal(review._id)} 
-                      className="bg-red-500 text-white px-2 py-1 m-2 ml-2"
-                    >
-                      Delete
-                    </button>
+                    {!isReadOnly && (
+                      /* Open modal before deleting */
+                      <button 
+                        onClick={() => handleOpenModal(review._id)} 
+                        className="bg-red-500 text-white px-2 py-1 m-2 ml-2"
+                      >
+                        Delete
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))

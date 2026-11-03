@@ -6,7 +6,7 @@ import BannerCard from './adminBannerCard';
 import { toast } from 'react-toastify';
 import ConfirmationModal from '../admin/adminScreens/confirmationModal'; 
 
-const BannerList = () => {
+const BannerList = ({ readOnly = false }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { id } = useParams();
@@ -59,6 +59,7 @@ const BannerList = () => {
               banner={selectedBanner}
               onEdit={() => handleEdit(selectedBanner._id)}
               onDelete={() => handleDelete(selectedBanner._id)} // Trigger delete modal
+              readOnly={readOnly}
             />
           ) : (
             <p>No banner found with the given ID.</p>
@@ -70,6 +71,7 @@ const BannerList = () => {
               banner={banner}
               onEdit={() => handleEdit(banner._id)}
               onDelete={() => handleDelete(banner._id)} // Trigger delete modal
+              readOnly={readOnly}
             />
           ))
         )}

@@ -3,9 +3,11 @@ import axios from 'axios';
 import { toast, ToastContainer } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import ConfirmationModal from './confirmationModal'; // Import the modal
+import useReadOnlyAdmin from '../useReadOnlyAdmin';
 
 const apiUrl = import.meta.env.VITE_APP_API_URL
 const Products = () => {
+  const isReadOnly = useReadOnlyAdmin();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -77,14 +79,16 @@ const Products = () => {
       <h4 className="text-xl font-bold mb-4">Manage Products</h4>
       
       {/* Add Product Button */}
-      <div className="mb-4">
-        <button 
-          className="text-white text-lg text-semibold bg-blue-500  rounded-sm px-3 py-2" 
-          onClick={handleAddProduct}
-        >
-          Add Product
-        </button>
-      </div>
+      {!isReadOnly && (
+        <div className="mb-4">
+          <button 
+            className="text-white text-lg text-semibold bg-blue-500  rounded-sm px-3 py-2" 
+            onClick={handleAddProduct}
+          >
+            Add Product
+          </button>
+        </div>
+      )}
 
       <div className="overflow-x-auto">
         <table className="min-w-full bg-white border border-gray-300">
@@ -116,20 +120,24 @@ const Products = () => {
                     />
                   </td>
                   <td className="py-2 px-4 border">
-                    {/* Update Button */}
-                    <button 
-                      className="bg-yellow-500 m-2 text-white px-2 py-1" 
-                      onClick={() => navigate(`/edit-product/${product._id}`)}
-                    >
-                      Edit
-                    </button>
-                    {/* Delete Button */}
-                    <button 
-                      className="bg-red-500 m-2 text-white px-2 py-1 ml-2" 
-                      onClick={() => handleOpenModal(product._id)} // Open confirmation modal
-                    >
-                      Delete
-                    </button>
+                    {!isReadOnly && (
+                      <>
+                        {/* Update Button */}
+                        <button 
+                          className="bg-yellow-500 m-2 text-white px-2 py-1" 
+                          onClick={() => navigate(`/edit-product/${product._id}`)}
+                        >
+                          Edit
+                        </button>
+                        {/* Delete Button */}
+                        <button 
+                          className="bg-red-500 m-2 text-white px-2 py-1 ml-2" 
+                          onClick={() => handleOpenModal(product._id)} // Open confirmation modal
+                        >
+                          Delete
+                        </button>
+                      </>
+                    )}
                   </td>
                 </tr>
               ))

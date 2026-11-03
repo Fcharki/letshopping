@@ -49,11 +49,11 @@ const Router = () => {
       <Route path="/faq" element={<FAQPage />} />
       <Route path="/verify-email/:token" element={<VerifyEmail />} />
       <Route path="/products" element={<Products />} />
-      <Route path="/products/add-product" element={<AdminRoute><AddProduct /></AdminRoute>} />
-      <Route path="/edit-product/:id" element={<AdminRoute><EditProduct /></AdminRoute>} />
+      <Route path="/products/add-product" element={<AdminRoute allowDemo={false}><AddProduct /></AdminRoute>} />
+      <Route path="/edit-product/:id" element={<AdminRoute allowDemo={false}><EditProduct /></AdminRoute>} />
       <Route path="/products/:id" element={<ProductDetail />} />
-      <Route path="/add-category" element={<AdminRoute><AddCategory /></AdminRoute>} />
-      <Route path="/edit-category/:id" element={<AdminRoute><EditCategory /></AdminRoute>} />
+      <Route path="/add-category" element={<AdminRoute allowDemo={false}><AddCategory /></AdminRoute>} />
+      <Route path="/edit-category/:id" element={<AdminRoute allowDemo={false}><EditCategory /></AdminRoute>} />
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
       <Route path="/add-review" element={<AuthRoute><AddReview /></AuthRoute>} />
@@ -67,8 +67,8 @@ const Router = () => {
       <Route path="/search/:searchTerm" element={<SearchResultsPage />} />
       <Route path="/reset-password" element={<RequestPasswordReset />} />
       <Route path="/reset-password/:token" element={<ResetPassword />} />
-      <Route path="/banners/add-banner" element={<AdminRoute><AddBanner /></AdminRoute>} />
-      <Route path="/banners/edit-banner/:id" element={<AdminRoute><EditBanner /></AdminRoute>} />
+      <Route path="/banners/add-banner" element={<AdminRoute allowDemo={false}><AddBanner /></AdminRoute>} />
+      <Route path="/banners/edit-banner/:id" element={<AdminRoute allowDemo={false}><EditBanner /></AdminRoute>} />
       <Route path="/not-found" element={<NotFoundPage />} />
     </Routes>
     </>

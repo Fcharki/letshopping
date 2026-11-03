@@ -2,10 +2,12 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast, ToastContainer } from 'react-toastify';
 import ConfirmationModal from './confirmationModal'; 
+import useReadOnlyAdmin from '../useReadOnlyAdmin';
 
 const apiUrl = import.meta.env.VITE_APP_API_URL
 
 const Customers = () => {
+  const isReadOnly = useReadOnlyAdmin();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -179,39 +181,45 @@ const Customers = () => {
                       >
                         {selectedUserId === user._id ? 'Hide' : 'View more ...'}
                       </button>
-                      {user.active ? (
-                        <button
-                          className="bg-yellow-500 text-white px-2 py-1 mb-2 ml-2"
-                          onClick={() => handleDeactivateAccount(user._id)}
-                        >
-                          Deactivate
-                        </button>
-                      ) : (
-                        <button
-                          className="bg-green-500 text-white px-2 py-1 mb-2 ml-2"
-                          onClick={() => handleActivateAccount(user._id)}
-                        >
-                          Activate
-                        </button>
+                      {!isReadOnly && (
+                        <>
+                          {user.active ? (
+                            <button
+                              className="bg-yellow-500 text-white px-2 py-1 mb-2 ml-2"
+                              onClick={() => handleDeactivateAccount(user._id)}
+                            >
+                              Deactivate
+                            </button>
+                          ) : (
+                            <button
+                              className="bg-green-500 text-white px-2 py-1 mb-2 ml-2"
+                              onClick={() => handleActivateAccount(user._id)}
+                            >
+                              Activate
+                            </button>
+                          )}
+                          <button
+                            className="bg-red-500 text-white px-2 py-1 mb-2 ml-2"
+                            onClick={() => handleOpenDeleteModal(user._id)}
+                          >
+                            Delete
+                          </button>
+                        </>
                       )}
-                      <button
-                        className="bg-red-500 text-white px-2 py-1 mb-2 ml-2"
-                        onClick={() => handleOpenDeleteModal(user._id)}
-                      >
-                        Delete
-                      </button>
                       <button
                         className="bg-teal-500 text-white px-2 py-1 mb-2 ml-2"
                         onClick={() => handleContactCustomer(user.email)}
                       >
                         Contact
                       </button>
-                      <button
-                        className="bg-orange-500 text-white px-2 py-1 mb-2 ml-2"
-                        onClick={() => handleEditClick(user)}
-                      >
-                        Update
-                      </button>
+                      {!isReadOnly && (
+                        <button
+                          className="bg-orange-500 text-white px-2 py-1 mb-2 ml-2"
+                          onClick={() => handleEditClick(user)}
+                        >
+                          Update
+                        </button>
+                      )}
                     </td>
                   </tr>
 

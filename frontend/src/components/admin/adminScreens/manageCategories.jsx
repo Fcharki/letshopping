@@ -3,9 +3,11 @@ import axios from 'axios';
 import { toast, ToastContainer } from 'react-toastify';
 import { Link } from 'react-router-dom';
 import ConfirmationModal from './confirmationModal'; 
+import useReadOnlyAdmin from '../useReadOnlyAdmin';
 
 const apiUrl = import.meta.env.VITE_APP_API_URL
 const GetCategories = () => {
+  const isReadOnly = useReadOnlyAdmin();
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -69,9 +71,11 @@ const GetCategories = () => {
   return (
     <div>
       <h4 className="text-xl font-bold mb-4">Manage Categories</h4>
-      <Link to="/add-category" className="text-white text-lg text-semibold bg-blue-500 rounded-sm px-3 py-2 mb-4 inline-block">
-        Add New Category
-      </Link>
+      {!isReadOnly && (
+        <Link to="/add-category" className="text-white text-lg text-semibold bg-blue-500 rounded-sm px-3 py-2 mb-4 inline-block">
+          Add New Category
+        </Link>
+      )}
       <div className="overflow-x-auto">
         <table className="min-w-full bg-white border border-gray-300">
           <thead>
@@ -96,16 +100,20 @@ const GetCategories = () => {
                     />
                   </td>
                   <td className="py-2 px-4 border">
-                    <Link to={`/edit-category/${category._id}`} className="bg-yellow-500 m-2 text-white px-2 py-1">
-                      Edit
-                    </Link>
-                    {/* Trigger delete confirmation */}
-                    <button 
-                      className="bg-red-500 text-white px-2 py-1 m-2 ml-2" 
-                      onClick={() => handleOpenModal(category._id)}
-                    >
-                      Delete
-                    </button>
+                    {!isReadOnly && (
+                      <>
+                        <Link to={`/edit-category/${category._id}`} className="bg-yellow-500 m-2 text-white px-2 py-1">
+                          Edit
+                        </Link>
+                        {/* Trigger delete confirmation */}
+                        <button 
+                          className="bg-red-500 text-white px-2 py-1 m-2 ml-2" 
+                          onClick={() => handleOpenModal(category._id)}
+                        >
+                          Delete
+                        </button>
+                      </>
+                    )}
                   </td>
                 </tr>
               ))

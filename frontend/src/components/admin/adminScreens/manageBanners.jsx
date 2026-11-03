@@ -6,12 +6,14 @@ import { fetchBanners } from '../../../redux/bannerSlice';
 import { toast, ToastContainer } from 'react-toastify';
 import BannerList from '../../banners/adminBannerList';
 import ConfirmationModal from './confirmationModal';
+import useReadOnlyAdmin from '../useReadOnlyAdmin';
 
 
 const apiUrl = import.meta.env.VITE_APP_API_URL
 const ManageBanners = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const isReadOnly = useReadOnlyAdmin();
 
   const [bannerIdToDelete, setBannerIdToDelete] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -55,16 +57,22 @@ const ManageBanners = () => {
 
   return (
     <div>
-      <div className="flex justify-between mb-4">
-        <button
-          className="bg-blue-500 text-white text-lg font-normal rounded-sm mx-4 px-3 py-2"
-          onClick={handleAddBanner}
-        >
-          Add Banner
-        </button>
-      </div>
+      {!isReadOnly && (
+        <div className="flex justify-between mb-4">
+          <button
+            className="bg-blue-500 text-white text-lg font-normal rounded-sm mx-4 px-3 py-2"
+            onClick={handleAddBanner}
+          >
+            Add Banner
+          </button>
+        </div>
+      )}
 
-      <BannerList onEdit={handleEditBanner} onDelete={handleDeleteBanner} />
+      <BannerList
+        onEdit={handleEditBanner}
+        onDelete={handleDeleteBanner}
+        readOnly={isReadOnly}
+      />
       <ConfirmationModal
         isOpen={modalOpen}
         onClose={() => {

@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import axios from 'axios';
+import useReadOnlyAdmin from '../useReadOnlyAdmin';
 
 const apiUrl = import.meta.env.VITE_APP_API_URL
 const Orders = () => {
+  const isReadOnly = useReadOnlyAdmin();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -89,7 +91,11 @@ const Orders = () => {
                   <td className="py-2 px-4 border">{new Date(order.orderDate).toLocaleDateString()}</td>
                   <td className="py-2 px-4 border">{order?.status}</td>
                   <td className="py-2 px-4 border">
-                    <select
+                    {isReadOnly ? (
+                      <span className="text-gray-400">Read-only</span>
+                    ) : (
+                      <>
+                        <select
                           value={statusUpdates[order._id] || order.status}
                           onChange={e => handleStatusChange(order?._id, e.target.value)}
                           className="border p-1"
@@ -100,12 +106,14 @@ const Orders = () => {
                           <option value="canceled">Canceled</option>
                         </select>
 
-                    <button
-                      onClick={() => updateOrderStatus(order._id)}
-                      className="ml-2  px-2 py-1 bg-indigo-600 text-white rounded"
-                    >
-                      Update
-                    </button>
+                        <button
+                          onClick={() => updateOrderStatus(order._id)}
+                          className="ml-2  px-2 py-1 bg-indigo-600 text-white rounded"
+                        >
+                          Update
+                        </button>
+                      </>
+                    )}
                   </td>
                   <td className="py-2 px-4 border">{order?.status}</td>
                    <td className="py-2 px-4 border">

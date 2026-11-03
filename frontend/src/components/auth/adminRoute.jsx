@@ -3,9 +3,10 @@ import { Navigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { setUserFromToken } from '../../redux/userSlice'; 
 
-const AdminRoute = ({ children }) => {
+const AdminRoute = ({ children, allowDemo = true }) => {
   const dispatch = useDispatch();
   const isAuthenticated = useSelector((state) => state.user.isAuthenticated);
+  const isDemo = useSelector((state) => state.user.user?.isDemo);
   const [loading, setLoading] = useState(true); // Loading state for token verification
 
   useEffect(() => {
@@ -23,7 +24,16 @@ const AdminRoute = ({ children }) => {
   }
 
   // If not authenticated, redirect to login
-  return isAuthenticated ? children : <Navigate to="/login" />;
+  if (!isAuthenticated) {
+    return <Navigate to="/login" />;
+  }
+
+  // The demo admin is read-only and cannot open mutation screens.
+  if (!allowDemo && isDemo) {
+    return <Navigate to="/admin/users" replace />;
+  }
+
+  return children;
 };
 
 export default AdminRoute;
