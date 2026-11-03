@@ -1,39 +1,63 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import GlobalRatingElement from '../reviews/globalRatingCounter'; 
+import GlobalRatingElement from '../reviews/globalRatingCounter';
 
-
-const ProductCard = ({ product }) => { {/* Pass product ID as props */}
-
+const ProductCard = ({ product }) => {
   const now = new Date();
   const start = product.discountStartDate ? new Date(product.discountStartDate) : null;
   const end = product.discountEndDate ? new Date(product.discountEndDate) : null;
-  const isActiveDeal = product.discount && product.discount > 0 && start && end && start <= now && end >= now;
-  const discountedPrice = isActiveDeal ? (product.price * (1 - product.discount / 100)).toFixed(2) : null;
+  const isActiveDeal =
+    product.discount && product.discount > 0 && start && end && start <= now && end >= now;
+  const discountedPrice = isActiveDeal
+    ? (product.price * (1 - product.discount / 100)).toFixed(2)
+    : null;
 
   return (
-    <div className="p-4 border shadow-md rounded hover:shadow-lg relative">
+    <Link
+      to={`/products/${product._id}`}
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100"
+    >
       {isActiveDeal && (
-        <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
+        <span className="absolute left-3 top-3 z-10 rounded-full bg-red-500 px-2.5 py-1 text-xs font-bold text-white shadow-sm">
           -{product.discount}%
         </span>
       )}
-      <Link to={`/products/${product._id}`}>
-        <img src={product.imageURL} alt={product.name} className="w-full h-48 object-cover mb-4 border rounded shadow-sm" />
-        <GlobalRatingElement productId={product._id} /> 
-        <p className="text-gray-900 mt-3">{product.description}</p>
-        <div className="mt-3 flex items-center gap-2">
-          {isActiveDeal ? (
-            <>
-              <span className="text-gray-400 text-sm line-through">${product.price}</span>
-              <span className="text-red-600 font-bold text-xl">${discountedPrice}</span>
-            </>
-          ) : (
-            <span className="text-xl font-bold">${product.price}</span>
-          )}
+
+      <div className="relative overflow-hidden bg-slate-100">
+        <img
+          src={product.imageURL}
+          alt={product.name}
+          loading="lazy"
+          className="h-48 w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+      </div>
+
+      <div className="flex flex-1 flex-col p-4">
+        <GlobalRatingElement productId={product._id} />
+        <h3 className="mt-2 line-clamp-1 text-sm font-semibold text-slate-900">
+          {product.name}
+        </h3>
+        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500">
+          {product.description}
+        </p>
+
+        <div className="mt-4 flex items-center justify-between">
+          <div className="flex items-baseline gap-2">
+            {isActiveDeal ? (
+              <>
+                <span className="text-lg font-bold text-red-600">${discountedPrice}</span>
+                <span className="text-xs text-slate-400 line-through">${product.price}</span>
+              </>
+            ) : (
+              <span className="text-lg font-bold text-slate-900">${product.price}</span>
+            )}
+          </div>
+          <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-600 transition group-hover:bg-indigo-600 group-hover:text-white">
+            View
+          </span>
         </div>
-      </Link>
-    </div>
+      </div>
+    </Link>
   );
 };
 

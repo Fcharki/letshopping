@@ -4,9 +4,9 @@ import { fetchCategories, selectCategories, selectLoading, selectError } from '.
 import { useNavigate } from 'react-router-dom';
 import Spinner from '../auth/Spinner';
 
-const Categories = () => {
+const Categories = ({ showHeading = true }) => {
     const dispatch = useDispatch();
-    const navigate = useNavigate(); 
+    const navigate = useNavigate();
     const categories = useSelector(selectCategories);
     const loading = useSelector(selectLoading);
     const error = useSelector(selectError);
@@ -16,36 +16,42 @@ const Categories = () => {
     }, [dispatch]);
 
     const handleCategoryClick = (category) => {
-        navigate(`/category/${category}`); 
+        navigate(`/category/${category}`);
     };
 
-    if (loading) return <Spinner/>;
-    if (error) return <p>Error: {error}</p>;
+    if (loading) return <Spinner />;
+    if (error) return <p className="text-red-500">Error: {error}</p>;
 
     return (
-        <div className="flex flex-col px-5">
-            <h2 className="text-3xl font-bold mt-8 mb-10 text-gray-700">Browse our categories</h2>
+        <div>
+            {showHeading && (
+                <h2 className="mb-8 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                    Browse our categories
+                </h2>
+            )}
             {categories.length === 0 ? (
                 <p className="text-gray-500 mb-10">No categories available yet.</p>
             ) : (
-                /* Responsive Grid: 3 columns on small devices, 6 columns on medium and up */
-                <div className="grid grid-cols-3 md:grid-cols-4 sm:grid-cols-3 gap-4 mb-10">
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
                     {categories.map((category) => (
-                        <div
+                        <button
                             key={category._id}
-                            className="m-4 flex flex-col items-center cursor-pointer"
-                            onClick={() => handleCategoryClick(category.name)} 
+                            type="button"
+                            onClick={() => handleCategoryClick(category.name)}
+                            className="group flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-4 text-center transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
                         >
-                            {/* Adjusting size to make sure images resize well on phones */}
-                            <div className="relative w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40">
-                                <img 
+                            <div className="relative h-20 w-20 overflow-hidden rounded-full ring-4 ring-slate-100 transition group-hover:ring-indigo-100 sm:h-24 sm:w-24">
+                                <img
                                     src={category.imageURL}
                                     alt={category.name}
-                                    className="w-full h-full rounded-full object-cover border-4 border-gray-400"
+                                    loading="lazy"
+                                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                                 />
                             </div>
-                            <span className="mt-2 text-center text-lg font-semibold">{category.name}</span>
-                        </div>
+                            <span className="mt-3 line-clamp-2 text-sm font-semibold text-slate-700 transition group-hover:text-indigo-600">
+                                {category.name}
+                            </span>
+                        </button>
                     ))}
                 </div>
             )}
