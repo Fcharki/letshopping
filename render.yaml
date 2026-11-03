@@ -56,3 +56,19 @@ services:
         sync: false
       - key: ADMIN_PWD
         sync: false
+
+      # Demo accounts (optional; login page shows them when set)
+      - key: DEMO_TTL_MINUTES
+        sync: false
+      - key: DEMO_ADMIN_NAME
+        sync: false
+      - key: DEMO_ADMIN_EMAIL
+        sync: false
+      - key: DEMO_ADMIN_PWD
+        sync: false
+      - key: DEMO_CUSTOMER_NAME
+        sync: false
+      - key: DEMO_CUSTOMER_EMAIL
+        sync: false
+      - key: DEMO_CUSTOMER_PWD
+        sync: false

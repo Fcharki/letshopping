@@ -3,6 +3,11 @@ import app from "./app.js";
 import { connectDB } from "./config/db.js";
 import { seedAdmin } from "./config/seedAdmin.js";
 import { seedCategories } from "./config/seedCategories.js";
+import { seedProducts } from "./config/seedProducts.js";
+import {
+  cleanupExpiredDemoData,
+  startDemoCleanup,
+} from "./config/demoAccounts.js";
 
 const port = process.env.PORT || 5000;
 
@@ -11,10 +16,14 @@ const startServer = async () => {
     await connectDB();
     await seedAdmin();
     await seedCategories();
+    await seedProducts();
+    await cleanupExpiredDemoData();
 
     const server = app.listen(port, () => {
       console.log(`Server running on port: ${port}`);
     });
+
+    startDemoCleanup();
 
     server.on("error", (error) => {
       console.error("Server error:", error.message);

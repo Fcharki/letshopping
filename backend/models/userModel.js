@@ -41,6 +41,8 @@ const userSchema = new mongoose.Schema({
   isVerified: { type: Boolean, default: false }, // Email verification status
   verificationToken: { type: String }, // Email verification token
   active: { type: Boolean, default: true },
+  isDemo: { type: Boolean, default: false },
+  demoExpiresAt: { type: Date },
   passwordResetToken: { type: String },  // the hashed reset token
   passwordResetExpires: { type: Date },  // the expiration date/time
 });

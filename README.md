@@ -130,6 +130,9 @@ In development/test the backend connects to `LOCAL_MONGODB_URL` first and falls 
 | `FRONTEND_URL` | Yes | Frontend URL used in verification and reset links |
 | `ALLOWED_ORIGINS` | Yes in production | Comma-separated list of allowed browser origins |
 | `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_PWD` | No | Admin account auto-created on startup if it does not exist |
+| `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PWD` | No | Demo admin login. Created on first demo login |
+| `DEMO_CUSTOMER_EMAIL` / `DEMO_CUSTOMER_PWD` | No | Demo customer login. Created on first demo login |
+| `DEMO_TTL_MINUTES` | No | Minutes before a demo account and its cart, orders, and reviews are deleted (default `60`) |
 | `SEED_CATEGORIES` | No | Comma-separated category names seeded when the categories collection is empty (defaults to a built-in starter set) |
 | `EMAIL_USER` | Yes | Gmail address used as the sender |
 | `EMAIL_PASS` | Yes | Gmail App Password |
@@ -177,6 +180,9 @@ Set these environment variables in the Render dashboard (the blueprint marks the
 | `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Cloudinary credentials |
 | `STRIPE_SECRET_KEY` | `sk_live_...` for real payments |
 | `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_PWD` | admin account created automatically on startup |
+| `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PWD` | optional demo admin (login page shows a button when set) |
+| `DEMO_CUSTOMER_EMAIL` / `DEMO_CUSTOMER_PWD` | optional demo customer (login page shows a button when set) |
+| `DEMO_TTL_MINUTES` | optional demo lifetime in minutes (default `60`) |
 | `SEED_CATEGORIES` | optional comma-separated category names (only used when none exist) |
 
 Do not set `PORT`; Render injects it. Node is pinned to 22 via `engines` and `render.yaml`.
@@ -184,6 +190,10 @@ Do not set `PORT`; Render injects it. Node is pinned to 22 via `engines` and `re
 The admin account is seeded on every backend start. If `ADMIN_EMAIL` already exists as an admin, nothing happens; if it exists as a customer, seeding is skipped with a warning (change the email to create the admin).
 
 Product categories are seeded once, only when the categories collection is empty. Set `SEED_CATEGORIES` to override the built-in starter set; seeded images use placeholder URLs that you can replace from the admin dashboard.
+
+Products are seeded once, only when the products collection is empty. The starter catalog fills up to 12 products across the available categories and gives each one an active discount.
+
+Demo accounts are optional and created on first login. Each demo login starts a fresh 1-hour session. A cleanup job runs every minute while the backend is awake and once on startup; it restores stock and permanently deletes expired demo users along with their carts, orders, and reviews. On hosts that sleep idle services (such as Render's free tier), cleanup resumes on the next wake.
 
 ### 3. Frontend on Netlify
 

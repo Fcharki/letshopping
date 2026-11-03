@@ -14,6 +14,7 @@ import {
 import {
   registerUser,
   loginUser,
+  getDemoAccountsInfo,
   getMe,
   getUserInfo,
   verifyEmail,
@@ -46,6 +47,7 @@ const passwordResetLimiter = createRateLimiter({
 // Public routes
 userRouter.post("/register", authLimiter, validate(signUpSchema), registerUser);
 userRouter.post("/login", authLimiter, validate(loginSchema), loginUser);
+userRouter.get("/demo-accounts", getDemoAccountsInfo);
 userRouter.get("/verify-email/:token", verifyEmail);
 userRouter.post(
   "/request-password-reset",

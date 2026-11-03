@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
 import logimg from "../../assets/images/login-img.avif";
 import hplogo from "../../assets/images/logo1.png";
@@ -21,8 +21,26 @@ const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [demoAccounts, setDemoAccounts] = useState([]);
   
   const { loading, error } = useSelector((state) => state.user);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    axios
+      .get(`${apiUrl}/api/users/demo-accounts`)
+      .then(({ data }) => {
+        if (!cancelled) setDemoAccounts(data.accounts || []);
+      })
+      .catch(() => {
+        if (!cancelled) setDemoAccounts([]);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const onChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -52,8 +70,7 @@ const Login = () => {
     });
   };
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
+  const performLogin = async (loginEmail, loginPassword) => {
     dispatch(loginStart());
     
     try {
@@ -62,7 +79,7 @@ const Login = () => {
           "Content-Type": "application/json",
         },
       };
-      const body = JSON.stringify({ email, password });
+      const body = JSON.stringify({ email: loginEmail, password: loginPassword });
       
       const loginResponse = await axios.post(
         `${apiUrl}/api/users/login`,
@@ -87,6 +104,17 @@ const Login = () => {
       dispatch(loginFailure(errorMessage));
       notifyError(errorMessage);
     }
+  };
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    performLogin(email, password);
+  };
+
+  const onDemoLogin = (account) => {
+    if (loading) return;
+    setFormData({ email: account.email, password: account.password });
+    performLogin(account.email, account.password);
   };
 
   
@@ -167,6 +195,33 @@ const Login = () => {
               {loading ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
+
+          {demoAccounts.length > 0 && (
+            <div className="rounded-lg border-2 border-indigo-300 bg-white p-4 shadow-sm">
+              <p className="text-center text-sm font-semibold text-gray-700">
+                Try the demo
+              </p>
+              <p className="mt-1 text-center text-xs text-gray-500">
+                Demo sessions and their data are deleted 1 hour after login.
+              </p>
+              <div className="mt-3 space-y-2">
+                {demoAccounts.map((account) => (
+                  <button
+                    key={account.key}
+                    type="button"
+                    onClick={() => onDemoLogin(account)}
+                    disabled={loading}
+                    className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    Continue as {account.role === "admin" ? "Demo Admin" : "Demo Customer"}
+                    <span className="block text-xs font-normal text-indigo-100">
+                      {account.email}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="text-center mt-3 p-2 border-2 border-gray-300 bg-white rounded-lg transition-colors font-medium shadow-sm">
             <span>Forgot Password? </span>

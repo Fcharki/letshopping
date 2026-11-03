@@ -6,6 +6,12 @@ import { v4 as uuidv4 } from "uuid";
 import User from "../models/userModel.js";
 import Cart from "../models/cartModel.js";
 import { sendEmail } from "../utils/sendEmailVerification.js";
+import {
+  ensureDemoAccount,
+  getDemoTtlMinutes,
+  getPublicDemoAccounts,
+  matchDemoCredentials,
+} from "../config/demoAccounts.js";
 
 const hashToken = (token) => crypto.createHash("sha256").update(token).digest("hex");
 
@@ -18,9 +24,9 @@ const sanitizeUser = (user) => {
   return plain;
 };
 
-const generateToken = (id, role, name) => {
+const generateToken = (id, role, name, expiresIn = "15d") => {
   return jwt.sign({ id, role, name }, process.env.JWT_SECRET, {
-    expiresIn: "15d",
+    expiresIn,
   });
 };
 
@@ -65,11 +71,26 @@ export const registerUser = asyncHandler(async (req, res) => {
   });
 });
 
+export const getDemoAccountsInfo = asyncHandler(async (req, res) => {
+  return res.status(200).json({
+    accounts: getPublicDemoAccounts(),
+    ttlMinutes: getDemoTtlMinutes(),
+  });
+});
+
 //* Authenticate a user (Both admin and customer)
 export const loginUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
-  const user = await User.findOne({ email });
+  const demoAccount = matchDemoCredentials(email, password);
+  if (demoAccount) {
+    await ensureDemoAccount(demoAccount);
+  }
+
+  const normalizedEmail = email?.trim().toLowerCase();
+  const user =
+    (await User.findOne({ email: normalizedEmail })) ||
+    (await User.findOne({ email }));
 
   if (!user || !(await bcrypt.compare(password, user.password))) {
     res.status(400);
@@ -87,11 +108,24 @@ export const loginUser = asyncHandler(async (req, res) => {
   }
 
   const redirectTo = user.role === "admin" ? "/admin/dashboard" : "/";
+  const isDemo = user.isDemo === true;
 
   return res.status(200).json({
-    user: { id: user._id, name: user.name, email: user.email, role: user.role },
-    token: generateToken(user._id, user.role, user.name),
+    user: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      isDemo,
+    },
+    token: generateToken(
+      user._id,
+      user.role,
+      user.name,
+      isDemo ? `${getDemoTtlMinutes()}m` : "15d"
+    ),
     redirectTo,
+    ...(isDemo ? { demoExpiresAt: user.demoExpiresAt } : {}),
   });
 });
 
