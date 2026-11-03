@@ -4,7 +4,9 @@ import { logout } from '../../redux/userSlice';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-const LogoutButton = () => {
+const LogoutButton = ({
+  className = 'p-2 text-lg font-medium text-red-500 rounded-lg hover:text-red-600',
+}) => {
   const dispatch = useDispatch();
   const navigate = useNavigate(); // For redirecting after logout
 
@@ -46,7 +48,7 @@ const LogoutButton = () => {
 
   return (
     <>
-      <button onClick={handleLogout} className="p-2 text-lg font-medium text-red-500 rounded-lg hover:text-red-600">
+      <button onClick={handleLogout} className={className}>
         Logout
       </button>
     </>
