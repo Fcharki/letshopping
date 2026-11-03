@@ -34,7 +34,7 @@ export const addProduct = asyncHandler(async (req, res) => {
 
 // List all products (Admin and Customers)
 export const getProducts = asyncHandler(async (req, res) => {
-  const { categoryName, search } = req.query;
+  const { categoryName, search, deals } = req.query;
 
   const query = {};
 
@@ -44,6 +44,15 @@ export const getProducts = asyncHandler(async (req, res) => {
 
   if (search) {
     query.name = { $regex: escapeRegex(search), $options: "i" };
+  }
+
+  if (deals === "true") {
+    const now = new Date();
+    query.discount = { $exists: true, $gt: 0 };
+    query.$and = [
+      { discountStartDate: { $lte: now } },
+      { discountEndDate: { $gte: now } },
+    ];
   }
 
   const products = await Product.find(query);

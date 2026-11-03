@@ -19,7 +19,7 @@ const HomePage = () => {
 
   useEffect(() => {
     if (status === "idle") {
-      dispatch(fetchProducts());
+      dispatch(fetchProducts("deals=true"));
     }
   }, [status, dispatch]);
 

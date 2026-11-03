@@ -29,6 +29,12 @@ const productSchema = new mongoose.Schema({
   discount: {
     type: Number,
   },
+  discountStartDate: {
+    type: Date,
+  },
+  discountEndDate: {
+    type: Date,
+  },
 });
 
 // Method to update stock quantity

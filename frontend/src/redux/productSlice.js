@@ -3,8 +3,8 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 const apiUrl = import.meta.env.VITE_APP_API_URL
 // Async thunk to fetch all products
-export const fetchProducts = createAsyncThunk('products/fetchProducts', async () => {
-  const response = await fetch(`${apiUrl}/api/products`);
+export const fetchProducts = createAsyncThunk('products/fetchProducts', async (query = '') => {
+  const response = await fetch(`${apiUrl}/api/products${query ? `?${query}` : ''}`);
   const data = await response.json();
   return data;
 });
