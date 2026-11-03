@@ -75,7 +75,7 @@ const EditBanner = () => {
     // If a new image is selected, upload it to Cloudinary
     if (image && typeof image !== 'string') { // Check if a new image file is selected
       try {
-        const cloudinaryRes = await uploadImageToCloudinary(image, 'm7dylsa7');
+        const cloudinaryRes = await uploadImageToCloudinary(image);
         imageUrl = cloudinaryRes.secure_url; // Get the new image URL from Cloudinary
         console.log("Cloudinary image URL: ", imageUrl); // <-- Add this line to check
       } catch (uploadError) {
@@ -102,7 +102,7 @@ const EditBanner = () => {
         toast.success('Banner updated successfully!');
         navigate('/admin/dashboard'); // Redirect after successful update
       })
-      .catch((error) => {
+      .catch(() => {
         toast.error('Failed to update banner.');
       });
   };

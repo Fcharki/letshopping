@@ -33,11 +33,14 @@ const developmentOrigins = [
   "http://localhost:3000",
 ];
 
+// Always allow the configured frontend URL (e.g. Netlify in production)
+const runtimeOrigins = [process.env.FRONTEND_URL].filter(Boolean);
+
 const allowedOrigins = extraOrigins.length
-  ? extraOrigins
+  ? [...extraOrigins, ...runtimeOrigins]
   : process.env.NODE_ENV === "production"
-    ? []
-    : developmentOrigins;
+    ? runtimeOrigins
+    : [...developmentOrigins, ...runtimeOrigins];
 
 app.use(
   cors({

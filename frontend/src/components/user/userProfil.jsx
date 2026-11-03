@@ -6,7 +6,7 @@ import { updateUserProfileSuccess } from '../../redux/userSlice';
 import { setUserFromToken } from '../../redux/userSlice';
 import Navbar from '../layout/navbar';
 import Footer from '../layout/footer';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import ConfirmationModal from '../admin/adminScreens/confirmationModal';
 
 
@@ -70,7 +70,7 @@ const UserProfile = () => {
         setError(null);
 
         try {
-            const response = await axios.put(
+            await axios.put(
                 `${apiUrl}/api/users/update-profile`,
                 { name, email, phone, address }, 
                 {

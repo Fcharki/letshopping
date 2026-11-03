@@ -46,7 +46,7 @@ const AddCategory = () => {
   
     try {
       // Upload the image to Cloudinary using the utility function
-      const cloudinaryRes = await uploadImageToCloudinary(image, 'm7dylsa7'); // Cloudinary preset
+      const cloudinaryRes = await uploadImageToCloudinary(image); // Cloudinary preset
       const imageURL = cloudinaryRes.secure_url; // Get the image URL from Cloudinary
 
       // Send the category data and imageURL to the backend

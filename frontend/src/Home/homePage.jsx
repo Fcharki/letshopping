@@ -7,7 +7,6 @@ import BannerList from "../components/banners/userBannerList";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "./../redux/productSlice";
 import ReactPaginate from "react-paginate"; // to paginate products
-import Spinner from "../components/auth/Spinner";
 
 const HomePage = () => {
   const dispatch = useDispatch();

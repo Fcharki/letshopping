@@ -62,7 +62,7 @@ const EditCategory = () => {
       let imageURL = category.imageURL; // Default to existing image URL
       if (image) {
         // Upload the new image to Cloudinary if a new image is selected
-        const cloudinaryRes = await uploadImageToCloudinary(image, 'm7dylsa7'); 
+        const cloudinaryRes = await uploadImageToCloudinary(image); 
         imageURL = cloudinaryRes.secure_url; // Get the new image URL
       }
 

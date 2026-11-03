@@ -7,7 +7,6 @@ import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Navbar from '../layout/navbar';
 import Footer from '../layout/footer';
-import { useNavigate } from 'react-router-dom';
 
 
 const apiUrl = import.meta.env.VITE_APP_API_URL
@@ -20,7 +19,6 @@ const AddBanner = () => {
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const fileInputRef = useRef(null); // to create a reference to the file input
-  const navigate = useNavigate();
 
   const [error, setError] = useState('');
 
@@ -29,7 +27,7 @@ const AddBanner = () => {
     setError(''); 
   
     try {
-      const cloudinaryRes = await uploadImageToCloudinary(image, 'm7dylsa7'); 
+      const cloudinaryRes = await uploadImageToCloudinary(image); 
       const imageUrl = cloudinaryRes.secure_url; 
     
       const bannerData = { title, description, imageUrl, link, startDate, endDate };

@@ -99,10 +99,6 @@ const AddReview = ({ productId, existingReview, onEditComplete, userHasReviewed 
     setIsEditing(false);
   };
 
-  const handleCloseMessage = () => {
-    setShowMessage(false);
-  };
-
   return (
     <div>
       <h2 className="text-2xl font-bold mt-5 shadow-sm mb-2">

@@ -1,0 +1,62 @@
+services:
+  - type: web
+    name: letshopping-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/status
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      # Render injects PORT automatically; do not set it.
+
+      # Database (MongoDB Atlas)
+      - key: CLOUD_MONGODB_URL
+        sync: false
+
+      # Auth and URLs
+      - key: JWT_SECRET
+        sync: false
+      - key: BASE_URL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+
+      # Email (Gmail App Password)
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      - key: CONTACT_EMAIL
+        sync: false
+
+      # Cloudinary
+      - key: CLOUDINARY_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+
+      # Stripe
+      - key: STRIPE_SECRET_KEY
+        sync: false
+
+      # Optional admin seed credentials
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PWD
+        sync: false
+      - key: ADMIN_NAME
+        sync: false
+      - key: ADMIN_ADDRESS
+        sync: false
+      - key: ADMIN_PHONE
+        sync: false

@@ -1,19 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { fetchBanners } from '../../../redux/bannerSlice';
 import { toast, ToastContainer } from 'react-toastify';
 import BannerList from '../../banners/adminBannerList';
+import ConfirmationModal from './confirmationModal';
 
 
 const apiUrl = import.meta.env.VITE_APP_API_URL
 const ManageBanners = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { banners } = useSelector((state) => state.banners); // Get banners from Redux store
 
   const [bannerIdToDelete, setBannerIdToDelete] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
     dispatch(fetchBanners());
@@ -64,6 +65,14 @@ const ManageBanners = () => {
       </div>
 
       <BannerList onEdit={handleEditBanner} onDelete={handleDeleteBanner} />
+      <ConfirmationModal
+        isOpen={modalOpen}
+        onClose={() => {
+          setModalOpen(false);
+          setBannerIdToDelete(null);
+        }}
+        onConfirm={confirmDeleteBanner}
+      />
       <ToastContainer/>
     </div>
   );

@@ -5,7 +5,6 @@ import Footer from '../layout/footer';
 import { uploadImageToCloudinary } from '../../service/cloudinaryService';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useNavigate } from 'react-router-dom';
 
 const apiUrl = import.meta.env.VITE_APP_API_URL
 const AddProduct = () => {
@@ -21,7 +20,6 @@ const AddProduct = () => {
 
   const [image, setImage] = useState(null);
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate(); 
 
   // Ref for the file input
   const fileInputRef = useRef(null);
@@ -65,14 +63,14 @@ const AddProduct = () => {
   
     try {
       // Upload the image to Cloudinary
-      const cloudinaryRes = await uploadImageToCloudinary(image, 'm7dylsa7'); 
+      const cloudinaryRes = await uploadImageToCloudinary(image); 
       const imageURL = cloudinaryRes.secure_url; // Get the image URL
 
       // Prepare product data
       const productData = { ...product, imageURL };
       const token = localStorage.getItem('token');
       // Send the product data to the backend
-      const backendRes = await axios.post(`${apiUrl}/api/products`, productData, {
+      await axios.post(`${apiUrl}/api/products`, productData, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,

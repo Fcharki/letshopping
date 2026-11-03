@@ -113,7 +113,7 @@ CLOUD_MONGODB_URL=mongodb+srv://<user>:<password>@<cluster>/<database>
 
 If you use Atlas, add your current public IP under **Atlas → Network Access**. An un-whitelisted IP fails during the TLS handshake with `SSL alert number 80`.
 
-The backend connects to `LOCAL_MONGODB_URL` first and falls back to `CLOUD_MONGODB_URL`.
+In development/test the backend connects to `LOCAL_MONGODB_URL` first and falls back to `CLOUD_MONGODB_URL`. In production (`NODE_ENV=production`) it prefers `CLOUD_MONGODB_URL` and falls back to `LOCAL_MONGODB_URL`. The common Atlas name `MONGODB_URI` is accepted as an alias for `CLOUD_MONGODB_URL`.
 
 ## Environment variables
 
@@ -124,7 +124,7 @@ The backend connects to `LOCAL_MONGODB_URL` first and falls back to `CLOUD_MONGO
 | `NODE_ENV` | No | `development`, `production`, or `test` |
 | `PORT` | No | API port (default `5000`, project default `4000`) |
 | `LOCAL_MONGODB_URL` | One of | Local MongoDB connection string |
-| `CLOUD_MONGODB_URL` | One of | MongoDB Atlas connection string |
+| `CLOUD_MONGODB_URL` | One of | MongoDB Atlas connection string (`MONGODB_URI` also accepted) |
 | `JWT_SECRET` | Yes | Secret used to sign JWTs. Use a long random value |
 | `BASE_URL` | No | Backend base URL (fallback for email links) |
 | `FRONTEND_URL` | Yes | Frontend URL used in verification and reset links |
@@ -142,8 +142,59 @@ The backend connects to `LOCAL_MONGODB_URL` first and falls back to `CLOUD_MONGO
 | --- | --- | --- |
 | `VITE_APP_API_URL` | Yes | Backend base URL, e.g. `http://localhost:4000` |
 | `VITE_STRIPE_PUBLISHABLE_KEY` | Yes | Stripe publishable key |
+| `VITE_CLOUDINARY_CLOUD_NAME` | Yes for uploads | Cloudinary cloud name |
+| `VITE_CLOUDINARY_UPLOAD_PRESET` | Yes for uploads | Unsigned upload preset |
 
 Never commit real `.env` files. Use `.env.example` as the template.
+
+## Deployment
+
+The recommended free-tier setup is **Render** (backend), **Netlify** (frontend), and **MongoDB Atlas** (database).
+
+### 1. MongoDB Atlas
+
+1. Create a free `M0` cluster and a database user.
+2. Under **Network Access**, add `0.0.0.0/0`. Render's free tier uses dynamic egress IPs, so a fixed IP allow-list will block connections.
+3. Copy the driver connection string into `CLOUD_MONGODB_URL` (include the database name, e.g. `/letshop`).
+
+### 2. Backend on Render
+
+The repository includes `render.yaml`, so you can use **New → Blueprint** and point Render at this repo. It configures the `backend/` root directory, `npm ci`, `npm start`, and the `/api/status` health check. Otherwise create a Web Service manually with the same settings.
+
+Set these environment variables in the Render dashboard (the blueprint marks them as secrets):
+
+| Variable | Example |
+| --- | --- |
+| `NODE_ENV` | `production` |
+| `CLOUD_MONGODB_URL` | `mongodb+srv://.../letshop` |
+| `JWT_SECRET` | a long random string (do not reuse a dev value) |
+| `BASE_URL` | `https://letshopping-api.onrender.com` |
+| `FRONTEND_URL` | `https://your-site.netlify.app` |
+| `ALLOWED_ORIGINS` | `https://your-site.netlify.app` (comma-separate extra origins) |
+| `EMAIL_USER` / `EMAIL_PASS` | Gmail address + App Password |
+| `CONTACT_EMAIL` | contact recipient |
+| `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Cloudinary credentials |
+| `STRIPE_SECRET_KEY` | `sk_live_...` for real payments |
+
+Do not set `PORT`; Render injects it. Node is pinned to 22 via `engines` and `render.yaml`.
+
+### 3. Frontend on Netlify
+
+`netlify.toml` builds `frontend/` with Vite and rewrites all routes to `index.html` for client-side routing. Set these environment variables in **Site configuration → Environment variables** (Vite inlines them at build time, so redeploy after changing them):
+
+| Variable | Example |
+| --- | --- |
+| `VITE_APP_API_URL` | `https://letshopping-api.onrender.com` |
+| `VITE_STRIPE_PUBLISHABLE_KEY` | `pk_live_...` |
+| `VITE_CLOUDINARY_CLOUD_NAME` | `your-cloud-name` |
+| `VITE_CLOUDINARY_UPLOAD_PRESET` | `your-unsigned-preset` |
+
+### Production notes
+
+- Render's free web service sleeps after inactivity; the first request can take ~50s to wake.
+- Restrict the Cloudinary unsigned upload preset (allowed formats, max size, folder) because it is public by design.
+- Rotate any credentials that have been used in development before going live.
+- Run `npm run build` in `frontend/` before deploying to catch build errors.
 
 ## Available scripts
 

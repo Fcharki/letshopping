@@ -12,7 +12,7 @@ import 'react-toastify/dist/ReactToastify.css';
 const ViewOrders = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { items = [], status, error } = useSelector((state) => state.orders);
+  const { items = [] } = useSelector((state) => state.orders);
   
   // State to toggle between showing active or canceled orders
   const [showCanceled, setShowCanceled] = useState(false);

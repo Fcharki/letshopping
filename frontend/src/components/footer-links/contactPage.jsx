@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import contactImage from '../../assets/images/lets-brand.webp';
-import { toast, ToastContainer } from 'react-toastify';
+import { toast } from 'react-toastify';
 import Navbar from '../layout/navbar';
 import Footer from '../layout/footer';
 import axios from 'axios';

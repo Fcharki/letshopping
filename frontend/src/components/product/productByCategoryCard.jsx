@@ -1,6 +1,5 @@
 import React from 'react';
 import ProductCard from './productCard';
-import { Link } from 'react-router-dom';
 
 
 const ProductByCategoryCard = ({ products }) => {
