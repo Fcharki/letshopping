@@ -11,6 +11,8 @@ This repository contains two apps:
 
 The two apps are independent packages that run side by side.
 
+**Live app:** <https://letshoppin.netlify.app/>
+
 ## Background
 
 Originally built in 2024 as a learning project, then refactored with security hardening, validation, and automated tests.
@@ -23,8 +25,10 @@ Originally built in 2024 as a learning project, then refactored with security ha
 - Stock validation and inventory adjustments on order place / cancel / activate
 - Stripe PaymentIntent flow with server-side payment verification
 - Admin dashboard for customers, products, categories, banners, orders, and reviews
+- Optional read-only demo admin and demo customer logins with automatic expiry
 - Cloudinary image hosting
 - Contact form and password reset emails
+- Starter categories, products, and banners seeded on first run
 - Input validation (Joi), rate limiting, Helmet, and CORS allow-listing
 - Automated API tests using the Node.js built-in test runner
 
@@ -35,22 +39,27 @@ letshopping/
 ├── backend/
 │   ├── app.js                  # Express app (middleware + routes, no listening)
 │   ├── server.js               # Connects to MongoDB and starts the HTTP server
-│   ├── config/db.js            # Mongoose connection helpers
+│   ├── config/                 # DB connection, seeding, demo account cleanup
 │   ├── controllers/            # Request handlers
 │   ├── middleware/             # Auth, admin, validation, rate limiting, errors
 │   ├── models/                 # Mongoose schemas
 │   ├── requests/               # Joi validation schemas
 │   ├── routes/                 # Express routers
+│   ├── scripts/                # Standalone seed scripts
 │   ├── services/               # Cloudinary / multer configuration
 │   ├── utils/                  # Email helper
 │   └── tests/                  # node:test API tests
 └── frontend/
     ├── src/
+    │   ├── App-Routing/        # Route definitions and guards
+    │   ├── Home/               # Home page
+    │   ├── assets/             # Images and brand assets
     │   ├── components/         # Pages and UI components (customer + admin)
     │   ├── redux/              # Redux Toolkit slices
     │   ├── service/            # Client-side services
-    │   └── App-Routing/        # Route definitions and guards
-    └── vite.config.js
+    │   └── styles/             # Global styles
+    ├── vite.config.js
+    └── vercel.json
 ```
 
 ## Prerequisites
@@ -130,8 +139,8 @@ In development/test the backend connects to `LOCAL_MONGODB_URL` first and falls 
 | `FRONTEND_URL` | Yes | Frontend URL used in verification and reset links |
 | `ALLOWED_ORIGINS` | Yes in production | Comma-separated list of allowed browser origins |
 | `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_PWD` | No | Admin account auto-created on startup if it does not exist |
-| `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PWD` | No | Demo admin login. Created on first demo login |
-| `DEMO_CUSTOMER_EMAIL` / `DEMO_CUSTOMER_PWD` | No | Demo customer login. Created on first demo login |
+| `DEMO_ADMIN_NAME` / `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PWD` | No | Read-only demo admin login. Created on first demo login |
+| `DEMO_CUSTOMER_NAME` / `DEMO_CUSTOMER_EMAIL` / `DEMO_CUSTOMER_PWD` | No | Demo customer login. Created on first demo login |
 | `DEMO_TTL_MINUTES` | No | Minutes before a demo account and its cart, orders, and reviews are deleted (default `60`) |
 | `SEED_CATEGORIES` | No | Comma-separated category names seeded when the categories collection is empty (defaults to a built-in starter set) |
 | `EMAIL_USER` | Yes | Gmail address used as the sender |
@@ -173,19 +182,19 @@ Set these environment variables in the Render dashboard (the blueprint marks the
 | `CLOUD_MONGODB_URL` | `mongodb+srv://.../letshop` |
 | `JWT_SECRET` | a long random string (do not reuse a dev value) |
 | `BASE_URL` | `https://letshopping-api.onrender.com` |
-| `FRONTEND_URL` | `https://your-site.netlify.app` |
-| `ALLOWED_ORIGINS` | `https://your-site.netlify.app` (comma-separate extra origins) |
+| `FRONTEND_URL` | `https://letshoppin.netlify.app` |
+| `ALLOWED_ORIGINS` | `https://letshoppin.netlify.app` (comma-separate extra origins) |
 | `EMAIL_USER` / `EMAIL_PASS` | Gmail address + App Password |
 | `CONTACT_EMAIL` | contact recipient |
 | `CLOUDINARY_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Cloudinary credentials |
 | `STRIPE_SECRET_KEY` | `sk_live_...` for real payments |
 | `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_PWD` | admin account created automatically on startup |
-| `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PWD` | optional demo admin (login page shows a button when set) |
-| `DEMO_CUSTOMER_EMAIL` / `DEMO_CUSTOMER_PWD` | optional demo customer (login page shows a button when set) |
+| `DEMO_ADMIN_NAME` / `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PWD` | optional read-only demo admin (login page shows a button when set) |
+| `DEMO_CUSTOMER_NAME` / `DEMO_CUSTOMER_EMAIL` / `DEMO_CUSTOMER_PWD` | optional demo customer (login page shows a button when set) |
 | `DEMO_TTL_MINUTES` | optional demo lifetime in minutes (default `60`) |
 | `SEED_CATEGORIES` | optional comma-separated category names (only used when none exist) |
 
-Do not set `PORT`; Render injects it. Node is pinned to 22 via `engines` and `render.yaml`.
+Do not set `PORT`; Render injects it. `render.yaml` sets `NODE_VERSION=22`, and `package.json` requires Node `>=20 <23`.
 
 The admin account is seeded on every backend start. If `ADMIN_EMAIL` already exists as an admin, nothing happens; if it exists as a customer, seeding is skipped with a warning (change the email to create the admin).
 
@@ -193,11 +202,13 @@ Product categories are seeded once, only when the categories collection is empty
 
 Products are seeded once, only when the products collection is empty. The starter catalog fills up to 12 products across the available categories and gives each one an active discount.
 
-Demo accounts are optional and created on first login. Each demo login starts a fresh 1-hour session. A cleanup job runs every minute while the backend is awake and once on startup; it restores stock and permanently deletes expired demo users along with their carts, orders, and reviews. On hosts that sleep idle services (such as Render's free tier), cleanup resumes on the next wake.
+Banners are seeded once, only when the banners collection is empty. Three starter banners are created with blank images so an admin can upload artwork later. You can also run `npm run seed:banners` from `backend/`.
+
+Demo accounts are optional and created on first login. Each demo login starts a fresh 1-hour session (configurable with `DEMO_TTL_MINUTES`), and the demo admin can view data but cannot create, edit, or delete anything. A cleanup job runs every minute while the backend is awake and once on startup; it restores stock and permanently deletes expired demo users along with their carts, orders, and reviews. On hosts that sleep idle services (such as Render's free tier), cleanup resumes on the next wake.
 
 ### 3. Frontend on Netlify
 
-`netlify.toml` builds `frontend/` with Vite and rewrites all routes to `index.html` for client-side routing. Set these environment variables in **Site configuration → Environment variables** (Vite inlines them at build time, so redeploy after changing them):
+`netlify.toml` builds `frontend/` with Vite and rewrites all routes to `index.html` for client-side routing. The live deployment is <https://letshoppin.netlify.app/>. Set these environment variables in **Site configuration → Environment variables** (Vite inlines them at build time, so redeploy after changing them):
 
 | Variable | Example |
 | --- | --- |
@@ -223,6 +234,8 @@ Demo accounts are optional and created on first login. Each demo login starts a 
 | `npm start` | Start the API |
 | `npm test` | Run the API test suite |
 | `npm run test:watch` | Re-run tests on change |
+| `npm run seed:banners` | Seed the starter banners when the collection is empty |
+| `npm run build` | No-op placeholder (the backend needs no build step) |
 
 ### Frontend
 
@@ -261,6 +274,8 @@ All endpoints are prefixed with `/api`.
 | --- | --- | --- | --- |
 | POST | `/register` | Public | Register a customer |
 | POST | `/login` | Public | Log in and receive a JWT |
+| GET | `/demo-accounts` | Public | Demo credentials shown on the login page (when configured) |
+| GET | `/validation-schema` | Public | Registration field rules used by the frontend |
 | GET | `/verify-email/:token` | Public | Verify an email address |
 | POST | `/request-password-reset` | Public | Request a reset link |
 | POST | `/reset-password/:token` | Public | Reset the password |
@@ -320,12 +335,15 @@ All endpoints are prefixed with `/api`.
 | Method | Path | Access | Description |
 | --- | --- | --- | --- |
 | GET | `/api/banners` | Public | List banners |
+| GET | `/api/banners/:id` | Public | Get a banner |
 | POST/PUT/DELETE | `/api/banners/...` | Admin | Manage banners |
 | GET | `/api/categories` | Public | List categories |
+| GET | `/api/categories/:id` | Admin | Get category details |
 | POST/PUT/DELETE | `/api/categories/...` | Admin | Manage categories |
 | GET | `/api/products/:id/reviews` | Public | Product reviews |
 | POST | `/api/products/:id/review` | Auth | Add a review |
-| PUT/DELETE | `/api/products/:productId/reviews/:id` | Owner/Admin | Update/delete a review |
+| PUT | `/api/products/:productId/reviews/:id` | Owner | Update a review |
+| DELETE | `/api/products/:productId/reviews/:id` | Owner/Admin | Delete a review |
 | GET | `/api/admin/reviews` | Admin | All reviews |
 | GET | `/api/products/:productId/global-rating` | Public | Average rating |
 | POST | `/api/upload` | Admin | Upload an image to Cloudinary |
@@ -369,10 +387,12 @@ Remaining recommendations for production:
 - Enable MongoDB transactions if you migrate to a replica set (current stock updates use atomic conditional updates instead)
 - Add integration tests for Stripe and email providers using their test modes/mocks
 
-## Deployment
+### Alternative deployments
 
-- **Backend:** Dockerfile included. Set all backend env vars in your host (Fly.io, Koyeb, Render, etc.). At minimum set `NODE_ENV=production`, `ALLOWED_ORIGINS`, `FRONTEND_URL`, a strong `JWT_SECRET`, MongoDB, Stripe, Cloudinary, and email credentials.
-- **Frontend:** `vercel.json` rewrites SPA routes to `index.html`. Set `VITE_APP_API_URL` to the deployed API URL and `VITE_STRIPE_PUBLISHABLE_KEY` in the Vercel project settings, then deploy.
+The live app is hosted on Netlify, but the included files also support other hosts:
+
+- **Backend:** the `backend/Dockerfile` builds a Node 22 image. Set all backend env vars in your host (Fly.io, Koyeb, Render, etc.). At minimum set `NODE_ENV=production`, `ALLOWED_ORIGINS`, `FRONTEND_URL`, a strong `JWT_SECRET`, MongoDB, Stripe, Cloudinary, and email credentials.
+- **Frontend:** `frontend/vercel.json` rewrites SPA routes to `index.html`. Set `VITE_APP_API_URL`, `VITE_STRIPE_PUBLISHABLE_KEY`, `VITE_CLOUDINARY_CLOUD_NAME`, and `VITE_CLOUDINARY_UPLOAD_PRESET` in the Vercel project settings, then deploy.
 
 ## License
 

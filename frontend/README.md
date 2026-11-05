@@ -1,8 +1,15 @@
-# React + Vite
+# LetShopping frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 18 + Vite storefront and admin dashboard for the LetShopping project.
 
-Currently, two official plugins are available:
+**Live app:** <https://letshoppin.netlify.app/>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Development
+
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
+
+The dev server runs on `http://localhost:5173`. See the root [`README.md`](../README.md) for environment variables, backend setup, testing, and deployment.
