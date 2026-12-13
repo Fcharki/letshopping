@@ -14,6 +14,7 @@ import EditBanner from '../components/banners/editBanner';
 // import BannerList from '../components/banners/bannerList'; 
 import AdminDashboard from '../components/admin/adminDashboard';
 import Products from '../components/admin/adminScreens/manageProducts';
+import AllProductsPage from '../components/product/allProducts';
 import RequestPasswordReset from '../components/auth/password-reset-request-form';
 import ResetPassword from '../components/auth/password-reset-form';
 import NotFoundPage from '../components/auth/notFoundPage';
@@ -48,7 +49,8 @@ const Router = () => {
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/faq" element={<FAQPage />} />
       <Route path="/verify-email/:token" element={<VerifyEmail />} />
-      <Route path="/products" element={<Products />} />
+      <Route path="/shop" element={<AllProductsPage />} />
+      <Route path="/products" element={<AdminRoute><Products /></AdminRoute>} />
       <Route path="/products/add-product" element={<AdminRoute allowDemo={false}><AddProduct /></AdminRoute>} />
       <Route path="/edit-product/:id" element={<AdminRoute allowDemo={false}><EditProduct /></AdminRoute>} />
       <Route path="/products/:id" element={<ProductDetail />} />

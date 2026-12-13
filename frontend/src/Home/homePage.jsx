@@ -106,17 +106,6 @@ const HomePage = () => {
 
           <div className="relative mx-auto grid max-w-7xl gap-14 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:pb-24 lg:pt-20">
             <div>
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-1.5">
-                  <span className="h-3 w-3 rounded-full bg-brand-coral ring-2 ring-brand-paper" />
-                  <span className="h-3 w-3 rounded-full bg-brand-teal ring-2 ring-brand-paper" />
-                  <span className="h-3 w-3 rounded-full bg-brand-sun ring-2 ring-brand-paper" />
-                </div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand-ink/60">
-                  The Let&apos;Shopping edit
-                </p>
-              </div>
-
               <h1 className="mt-6 font-black leading-[0.92] tracking-tight text-brand-ink text-5xl sm:text-6xl lg:text-7xl">
                 Good finds,
                 <br />
@@ -236,7 +225,7 @@ const HomePage = () => {
                 description="Popular picks our shoppers keep coming back for."
               />
               <Link
-                to="/products"
+                to="/shop"
                 className="mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-teal transition hover:text-brand-coral"
               >
                 View all products
