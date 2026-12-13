@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import hplogo from "../../assets/images/logo1.png";
+import { ArrowLeft } from "lucide-react";
 
 export const authInputClass =
   "block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200";
@@ -22,8 +22,12 @@ const AuthLayout = ({ title, subtitle, image, imageAlt, children, footer }) => {
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-indigo-50 to-slate-200 px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-5xl flex-col justify-center">
         <div className="mb-6 flex justify-center lg:justify-start">
-          <Link to="/" className="inline-flex items-center">
-            <img src={hplogo} alt="LetShopping" className="h-12 w-auto" />
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-indigo-500 hover:text-indigo-600"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Home
           </Link>
         </div>
 

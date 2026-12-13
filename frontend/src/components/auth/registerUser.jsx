@@ -134,7 +134,7 @@ const Register = () => {
                     <input
                         type="text"
                         id="name"
-                        placeholder="Jane Doe"
+                        placeholder="Youssef El Amrani"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
@@ -198,7 +198,7 @@ const Register = () => {
                         <input
                             type="text"
                             id="address"
-                            placeholder="123 Main Street"
+                            placeholder="Rue Mohammed V, Casablanca"
                             value={address}
                             onChange={(e) => setAddress(e.target.value)}
                             required
@@ -207,11 +207,11 @@ const Register = () => {
                         />
                     </AuthField>
 
-                    <AuthField label="Phone" htmlFor="phone" hint="10 digits">
+                    <AuthField label="Phone" htmlFor="phone" hint="10 digits, e.g. 0600000000">
                         <input
                             type="tel"
                             id="phone"
-                            placeholder="0123456789"
+                            placeholder="0600000000"
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             required

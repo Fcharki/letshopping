@@ -7,8 +7,8 @@ import {
   RefreshCcw,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Truck,
+  UserRound,
 } from "lucide-react";
 import Navbar from "../components/layout/navbar";
 import Footer from "../components/layout/footer";
@@ -155,7 +155,7 @@ const HomePage = () => {
 
             <div className="relative mx-auto hidden min-h-[420px] w-full max-w-md lg:block">
               <div className="absolute right-0 top-0 h-60 w-56 rotate-3 rounded-3xl bg-brand-teal p-6 text-white shadow-xl shadow-brand-teal/20 transition hover:rotate-1">
-                <Sparkles className="h-7 w-7" />
+                <UserRound className="h-7 w-7" />
                 <p className="mt-16 text-2xl font-bold leading-tight">New in this week</p>
                 <p className="mt-2 text-sm text-white/70">Fresh drops, every Friday.</p>
               </div>
